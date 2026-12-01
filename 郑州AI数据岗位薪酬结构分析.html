@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郑州应届可投 AI / 数据岗位薪酬结构分析（66 条）</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --text:#1a1d21; --muted:#5c6570;
+    --line:#e4e7ec; --blue:#2f5597; --blue-bg:#eef3fb;
+    --red:#a8322a; --red-bg:#fdf0ee;
+    --green:#246b4b; --green-bg:#edf6f1;
+    --amber:#8a5a00; --amber-bg:#fffaeb; --amber-line:#f0d999;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0 18px 72px;background:var(--bg);color:var(--text);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:860px;margin:0 auto;}
+
+  header{padding:56px 0 30px;border-bottom:2px solid var(--text);margin-bottom:8px;}
+  .kicker{font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;font-weight:600;}
+  h1{font-size:31px;line-height:1.32;margin:0 0 20px;font-weight:700;letter-spacing:-.015em;}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;}
+
+  .lead{background:var(--blue-bg);border-left:4px solid var(--blue);
+    padding:22px 26px;margin:28px 0 44px;border-radius:0 6px 6px 0;font-size:16px;line-height:1.85;}
+  .lead strong{color:var(--blue);}
+
+  h2{font-size:20px;margin:48px 0 8px;padding-bottom:9px;border-bottom:1px solid var(--line);font-weight:700;}
+  h2 .num{color:var(--blue);margin-right:10px;font-variant-numeric:tabular-nums;font-size:17px;}
+  .sub{font-size:14px;color:var(--muted);margin:10px 0 18px;}
+  p{margin:0 0 15px;}
+
+  .note{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:6px;
+    padding:18px 22px;margin:22px 0;font-size:14px;}
+  .note strong{color:var(--amber);}
+  .note ul{margin:10px 0 0;padding-left:20px;}
+  .note li{margin-bottom:7px;}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;background:var(--card);}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#eff1f4;font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:.03em;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .dim{color:var(--muted);}
+  .bad{color:var(--red);font-weight:600;}
+  .good{color:var(--green);font-weight:600;}
+  .mid{color:var(--amber);font-weight:600;}
+
+  .layer{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0;margin:16px 0;overflow:hidden;}
+  .layer-h{padding:13px 20px;display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--line);font-weight:700;font-size:15px;}
+  .layer-h .pay{font-variant-numeric:tabular-nums;font-size:14px;}
+  .layer-b{padding:14px 20px;font-size:14px;color:var(--muted);}
+  .layer-b b{color:var(--text);}
+
+  .finding{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:19px 23px;margin:16px 0;}
+  .finding .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;
+    padding:2px 9px;border-radius:3px;margin-bottom:11px;}
+  .tag-g{background:var(--green-bg);color:var(--green);}
+  .tag-r{background:var(--red-bg);color:var(--red);}
+  .tag-y{background:var(--amber-bg);color:var(--amber);}
+  .finding p{margin:0;font-size:15px;}
+  .finding p + p{margin-top:10px;}
+
+  pre{background:#f2f4f7;border:1px solid var(--line);border-radius:6px;padding:14px 16px;
+    font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.7;overflow-x:auto;margin:16px 0;}
+  code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;background:#eff1f4;padding:1px 5px;border-radius:3px;}
+
+  .method{font-size:14px;color:var(--muted);}
+  .method ol{padding-left:22px;margin:10px 0;}
+  .method li{margin-bottom:9px;}
+
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);}
+
+  @media print{body{background:#fff;padding:0;} .note,table,.finding,.layer{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">数据分析练习 · 第 2 份 · 66 条样本</div>
+    <h1>郑州应届可投 AI / 数据岗位<br>薪酬结构分析</h1>
+    <div class="meta">
+      <span>采集：2026 年 11 月</span>
+      <span>样本：66 条 / 62 家公司</span>
+      <span>经验范围：在校应届 &ndash; 1-3 年</span>
+      <span>学历：全部本科</span>
+    </div>
+  </header>
+
+  <div class="lead">
+    <strong>核心结论：</strong>郑州的「AI / 数据岗」不是单一市场，而是三个互不相通的价格带——<strong>操作层 5K、技术层 10K、架构层 30K</strong>。把这 66 条混在一起算出「平均 10.42K」，是把专员和架构师放进同一个平均数，结论没有意义。<br><br>
+    对 2028 届本科生真正开放的，是技术层里的一条窄带：<strong>15 条目标岗位，中位 10.0K，四分位区间 7.5&ndash;16.25K</strong>。
+  </div>
+
+  <h2><span class="num">01</span>先说数据有多不可靠</h2>
+  <div class="note">
+    <strong>四条硬限制，比后面的数字更重要</strong>
+    <ul>
+      <li><strong>不是随机抽样。</strong>按四个关键词在招聘平台人工检索，结果由平台排序决定，受账号、地域、时间影响。</li>
+      <li><strong>经验门槛不可信。</strong>招聘页面标注的「1-3 年」由 HR 填写，存在大量「标低经验吸引投递」的情况。一条标 1-3 年、开 25&ndash;50K 的架构师岗，实际门槛大概率远高于此。</li>
+      <li><strong>同公司重复。</strong>66 条来自 62 家公司，其中 1 家挂了 3 条近似的进阶岗位、1 家挂了两条完全相同的 JD。去重后全样本中位从 8.75K 升到 9.00K，说明重复样本偏向低价公司。</li>
+      <li><strong>挂出薪资 ≠ 到手薪资。</strong>本报告全部基于招聘页面标明的范围取中值，不包含绩效、补贴、年终浮动。</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">02</span>发现一：三个价格带，不是一条薪资曲线</h2>
+  <p class="sub">同样的「数据」两个字，对应三个人群、三种能力要求、三个薪资量级。</p>
+
+  <div class="layer">
+    <div class="layer-h"><span>操作层 · 5 条</span><span class="pay">中位 5.0K &nbsp;|&nbsp; 4.5&ndash;6.5K</span></div>
+    <div class="layer-b">数据专员、数据分析助理、财务数据统计员、运营专员（PPT 方向）。<b>要求工具：Excel、Word。</b>工作内容是录入、核对、做报表。岗位名里带「数据」，但不需要写一行代码。</div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-h"><span>技术层 · 约 45 条</span><span class="pay">中位 8&ndash;11K &nbsp;|&nbsp; 7&ndash;18K</span></div>
+    <div class="layer-b">数据分析师（要求 SQL/Python/BI）、Agent 开发、FDE 部署、数据开发、数据运营。<b>要求工具：SQL、Python、BI 工具，部分要求大模型 API 调用。</b>这是本科生真实可及的一层。</div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-h"><span>架构层 · 3 条</span><span class="pay">中位 30K &nbsp;|&nbsp; 12.5&ndash;37.5K</span></div>
+    <div class="layer-b">AI 业务 + 数据架构师、高级大数据架构师、高级数据分析师。<b>岗位页面标 1-3 年，实际不可能。</b>这三条是把全样本均值从 10 拉到 10.42 的原因，也是「郑州数据岗能拿 30K」这种说法的来源。</div>
+  </div>
+
+  <p><strong>为什么必须分开算：</strong>全样本中位 8.75K，均值 10.42K——<strong>均值比中位高 1.67K</strong>。这 1.67K 的差距，全部来自最后那 3 条架构岗。你把它们和 5K 的专员放进同一个平均数，得到的数字不对应任何一个真实的人。</p>
+
+  <h2><span class="num">03</span>发现二：AI 应用类 22 条，其实是四种职业</h2>
+  <p class="sub">按四个关键词（大模型 / AI应用 / AI产品 / 提示词工程师）检索得到的 22 条，职业路径互不相通。</p>
+
+  <table>
+    <thead>
+      <tr><th>细分</th><th class="num">条数</th><th class="num">中位</th><th class="num">区间</th><th>判断</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>FDE 部署交付</b></td><td class="num">8</td><td class="num">11.25K</td><td class="num">7.0&ndash;18.0</td><td class="good">数量最多，可投</td></tr>
+      <tr><td><b>Agent / 应用开发</b></td><td class="num">7</td><td class="num">9.00K</td><td class="num">7.0&ndash;16.5</td><td class="good">最对口</td></tr>
+      <tr><td>产品 / 商务</td><td class="num">3</td><td class="num">10.50K</td><td class="num">9.0&ndash;11.5</td><td class="mid">非技术岗</td></tr>
+      <tr><td>内容操作（训练师 / 视频生成）</td><td class="num">2</td><td class="num">7.75K</td><td class="num">6.0&ndash;9.5</td><td class="bad">标注类，无成长</td></tr>
+      <tr><td>算法 / 模型</td><td class="num">1</td><td class="num">30.00K</td><td class="num">30.0</td><td class="bad">孤例，不可外推</td></tr>
+      <tr><td>测试</td><td class="num">1</td><td class="num">7.04K</td><td class="num">7.04</td><td class="mid">边缘</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:16px;margin:28px 0 10px;">那一条 30K 的影响有多大</h3>
+  <p>AI 应用类含它时均值 <b>11.68K</b>、中位 9.75K；去掉后均值 <b>10.81K</b>、中位 9.50K。</p>
+  <p><strong>一条数据让均值掉了 0.87K（7.4%），中位数只掉了 0.25K（2.6%）。</strong>这就是为什么这份报告全部用中位数和四分位数，不用均值——均值对小样本里的极端值毫无抵抗力。</p>
+
+  <h2><span class="num">04</span>发现三：FDE 是被忽视的最大入口</h2>
+  <p>FDE（Field Deployment Engineer，现场部署工程师）占 AI 应用类的 <b>36%</b>，比「Agent 开发」还多一条，但几乎没有职业规划内容提到它。</p>
+  <p><b>它做什么：</b>客户买了 AI 产品（智能客服、视觉质检、大模型平台），你去客户现场做环境部署、参数配置、数据对接、员工培训，出问题第一个到现场。</p>
+
+  <pre>FDE/AI现场应用工程师（上市/双休）        18.0K   上市公司
+高级前沿部署工程师（FDE）              17.5K
+大模型部署调优（线上面试+双休）           13.4K
+AI视觉应用 售前项目经理               10.0K
+FDE现场部署工程师（AI产品方向）          7.5K   ← 同一家公司连挂 3 条
+FDE工程师（AI豆包）+ 单双休+五险一金      7.5K   ← 同上
+AI前沿部署工程师（FDE）-薪资可谈          7.0K   ← 同上</pre>
+
+  <p><strong>为什么这个岗位对本科生友好：</strong>它不要求训练模型，不要求发论文，要求的是——懂产品逻辑、会调 API、能写脚本做数据对接、能跟客户把话说清楚。这四项恰好是「AI 应用」最核心的工程能力，而且可以在几个月内练出来。</p>
+  <p><strong>但要警惕最后三条：</strong>同一家公司（行业登记为广告/公关/会展）连挂三条几乎相同的 FDE，薪资压在同类的底部。这类多为外包或渠道商，投递前必须查公司主营业务。</p>
+
+  <h2><span class="num">05</span>发现四：三分之一挂着 AI 名头的岗位，不是技术岗</h2>
+  <p>原始数据里有几条标题值得单独看：</p>
+  <pre>Ai应用经理，别让你的学历贬值，985211优先
+公共事业部经理/AI人工智能/政策红利！！！
+高薪诚聘AI Agent产品经理FDE合伙人</pre>
+  <p>共同特征：<b>带感叹号、带「政策红利」「合伙人」「学历贬值」这类情绪词、岗位名里塞了两个以上不同职能</b>。这类 JD 多数是销售、渠道、招商，AI 只是包装。</p>
+  <p><strong>识别方法（三条，都不用点进去）：</strong></p>
+  <table>
+    <thead><tr><th>看什么</th><th>技术岗的样子</th><th>非技术岗的样子</th></tr></thead>
+    <tbody>
+      <tr><td>技能要求</td><td>列出 SQL / Python / API / 框架名</td><td>只写「沟通能力强」「抗压」</td></tr>
+      <tr><td>岗位名</td><td>单一职能，如「Agent 开发工程师」</td><td>「经理 / 合伙人 / 事业部」+ 两个职能</td></tr>
+      <tr><td>标题标点</td><td>干净，最多带「双休」「五险一金」</td><td>感叹号、「！！！」、「高薪诚聘」</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">06</span>你的目标区间与对应能力</h2>
+  <p>把 FDE 与 Agent 开发合并，得到 15 条真正可投的技术岗：</p>
+
+  <table>
+    <thead><tr><th>分位</th><th class="num">月薪</th><th>意味着什么</th></tr></thead>
+    <tbody>
+      <tr><td>P25</td><td class="num">7.50K</td><td>入门线。会 SQL + Python 基础、能讲清一个项目，够得着</td></tr>
+      <tr><td><b>中位</b></td><td class="num"><b>10.00K</b></td><td>有 1&ndash;2 个能演示的作品，是这个价位</td></tr>
+      <tr><td>P75</td><td class="num">16.25K</td><td>能独立交付、有真实项目经验、能对客户讲方案</td></tr>
+      <tr><td>最高</td><td class="num">18.00K</td><td>上市公司岗位，通常要求匹配的实习经历</td></tr>
+    </tbody>
+  </table>
+
+  <p>对照当前进度：</p>
+  <table>
+    <thead><tr><th>招聘要求里最高频的词</th><th>你的状态</th></tr></thead>
+    <tbody>
+      <tr><td>SQL</td><td class="good">已练 11 题（SELECT / JOIN / GROUP BY / HAVING）</td></tr>
+      <tr><td>Python + pandas</td><td class="good">已完成清洗、分组、绘图全流程</td></tr>
+      <tr><td>大模型 API 调用</td><td class="good">chat.py 已跑通，含参数与错误处理</td></tr>
+      <tr><td>BI 工具（FineBI / Power BI / Tableau）</td><td class="bad">未开始</td></tr>
+      <tr><td>RAG / 知识库</td><td class="bad">未开始（下一阶段主线）</td></tr>
+      <tr><td>能演示的完整作品</td><td class="mid">报告 2 份，作品二未完成</td></tr>
+      <tr><td>实习经历</td><td class="bad">无</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>结论很清楚：</strong>技术栈的「底座」已经有了，缺的是<b>一个能端到端跑起来、能给别人演示的成品</b>，以及<b>一段实习</b>。前者决定你能不能进面试，后者决定你进面试后能谈到 P50 还是 P75。</p>
+
+  <h2><span class="num">07</span>方法说明</h2>
+  <div class="method">
+    <ol>
+      <li><strong>采集</strong>：招聘平台人工检索，按「岗位族 / 检索关键词」分组，每组目标样本量 10&ndash;20 条。字段含挂出薪资、薪资月数、经验、学历、区域、商圈、公司规模、融资阶段、行业。</li>
+      <li><strong>薪资口径</strong>：取挂出范围的中值，单位千元/月。如「10-13K·14薪」记为月薪中值 11.5K、年薪中值 161K（11.5 × 14）。</li>
+      <li><strong>质量检查</strong>：缺失值统计（区域 5、融资阶段 10、福利 7，不影响薪资分析）；同公司重复识别（3 组）；薪资分布 describe 与首尾各 5 条人工复核。</li>
+      <li><strong>子类划分</strong>：对 AI 应用类按岗位名称关键词二次分类，顺序为 算法/模型 → FDE 部署 → 测试 → 产品商务 → 内容操作 → Agent/应用开发。</li>
+      <li><strong>稳健性检验</strong>：对比「原始 / 公司去重 / 剔除极值」三种口径下中位数与均值的变化，用于判断结论是否依赖个别样本。</li>
+      <li><strong>工具</strong>：Python 3.10 + pandas + openpyxl，原始文件 <code>data/郑州AI与数据岗位薪酬明细.xlsx</code>。</li>
+    </ol>
+  </div>
+
+  <footer>
+    <p>本报告为个人求职准备过程中的练习产出，样本非随机、经验门槛未核实、不含绩效与补贴。<br>
+    所有数字用于理解市场结构，不用于薪资谈判依据。如需精确报价，以企业书面 offer 为准。</p>
+  </footer>
+
+</div>
+</body>
+</html>
