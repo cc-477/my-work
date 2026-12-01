@@ -52,8 +52,12 @@ def load_key():
     raise SystemExit(".env 里没有 Key")
 
 
-def ask(client, messages, max_tokens, tag):
-    """调一次模型，顺手把 token 账单打出来。"""
+def ask(client, messages, max_tokens, tag, verbose=True):
+    """调一次模型，顺手把 token 账单打出来。
+
+    verbose=False 时不出声 —— 网页版要用同一个函数，但它的输出
+    不能往服务器日志里刷屏。
+    """
     resp = client.chat.completions.create(
         model=MODEL,
         messages=messages,
@@ -62,15 +66,16 @@ def ask(client, messages, max_tokens, tag):
         extra_body={"thinking": {"type": "disabled"}},
     )
     u = resp.usage
-    print("    [%s] 输入 %d + 输出 %d = %d token"
-          % (tag, u.prompt_tokens, u.completion_tokens, u.total_tokens))
+    if verbose:
+        print("    [%s] 输入 %d + 输出 %d = %d token"
+              % (tag, u.prompt_tokens, u.completion_tokens, u.total_tokens))
     return (resp.choices[0].message.content or "").strip(), u.total_tokens
 
 
 # ---------- 第 2 步：精排 ----------
 
-def rerank(client, query, cands):
-    """让模型从候选里挑出真正含答案的块。返回 (编号列表, 理由)"""
+def rerank(client, query, cands, verbose=True):
+    """让模型从候选里挑出真正含答案的块。返回 (编号列表, 理由, token)"""
     parts = []
     for i, (score, r) in enumerate(cands, 1):
         txt = r["text"].replace("\n", " ")[:300]
@@ -87,7 +92,7 @@ def rerank(client, query, cands):
     text, used = ask(client, [
         {"role": "system", "content": "你是严格的政策检索评估员。只输出 JSON。"},
         {"role": "user", "content": prompt},
-    ], 150, "精排")
+    ], 150, "精排", verbose)
 
     text = text.replace("```json", "").replace("```", "").strip()
     try:
@@ -110,7 +115,7 @@ def doc_title(r):
     return s
 
 
-def generate(client, query, picked):
+def generate(client, query, picked, verbose=True):
     """把材料拼进 messages，让模型照着材料答。"""
     blocks = []
     for n, (score, r) in enumerate(picked, 1):
@@ -134,7 +139,7 @@ def generate(client, query, picked):
     answer, used = ask(client, [
         {"role": "system", "content": system},
         {"role": "user", "content": user},
-    ], 600, "生成")
+    ], 600, "生成", verbose)
     return answer, used
 
 
@@ -168,6 +173,51 @@ def check_citation(answer, picked):
     return "出处可查", cited, real
 
 
+# ---------- 编排：把四步串起来，返回结构化结果 ----------
+
+def ask_rag(client, recs, df, N, query, verbose=True):
+    """完整四步。命令行和网页共用这一份编排，不各写一遍。
+
+    返回 dict：
+        ok        有没有答案（False = 拒答）
+        reason    拒答原因 / 精排理由
+        sources   真正发给模型的材料（含原文，网页要拿去展开）
+        answer    答案正文
+        citation  出处核查结论
+        tokens    这一问总共花了多少 token
+    """
+    out = {"query": query, "ok": False, "reason": "", "sources": [],
+           "answer": "", "citation": None, "tokens": 0,
+           "top_score": 0.0, "rerank_reason": ""}
+
+    top, _ = search(query, recs, df, N, top=RECALL)
+    if not top:
+        out["reason"] = "召回阶段一个都没命中"
+        return out
+    out["top_score"] = top[0][0]
+
+    idxs, why, t1 = rerank(client, query, top, verbose)
+    out["tokens"] += t1
+    out["rerank_reason"] = why
+    if not idxs:
+        out["reason"] = why or "候选里没有能回答的内容"
+        return out
+
+    picked = [top[i - 1] for i in idxs]
+    out["sources"] = [{"doc_no": r["doc_no"], "title": doc_title(r),
+                       "page": r["page"], "text": r["text"],
+                       "score": round(sc * 100, 1)} for sc, r in picked]
+
+    answer, t2 = generate(client, query, picked, verbose)
+    out["tokens"] += t2
+    out["answer"] = answer
+    out["ok"] = True
+
+    verdict, cited, real = check_citation(answer, picked)
+    out["citation"] = {"verdict": verdict, "cited": sorted(cited), "real": sorted(real)}
+    return out
+
+
 def main():
     recs = load()
     df = build_idf(recs)
@@ -183,36 +233,31 @@ def main():
         print("问：" + q)
         print("=" * 76)
 
-        top, _ = search(q, recs, df, N, top=RECALL)
-        if not top:
-            print("  召回阶段零命中，直接拒答（这一步不花钱）。\n")
-            continue
-        print("  召回 %d 个候选，字面分最高的是 %.0f%%" % (len(top), top[0][0] * 100))
+        # verbose=False：让 ask_rag 只管算，打印由这里统一负责，
+        # 否则精排的日志会跑到「召回」那行前面，顺序就乱了
+        r = ask_rag(client, recs, df, N, q, verbose=False)
+        total_token += r["tokens"]
+        print("  召回 %d 个候选，字面分最高 %.0f%%" % (RECALL, r["top_score"] * 100))
 
-        idxs, why, t1 = rerank(client, q, top)
-        total_token += t1
-        if not idxs:
-            print("  精排判定：候选里没有答案 -> 拒答")
-            print("    理由：%s" % why)
+        if not r["ok"]:
+            print("  拒答：%s" % r["reason"])
             print()
             continue
 
-        picked = [top[i - 1] for i in idxs]
         print("  精排选中 %d 块：%s"
-              % (len(picked), "、".join("%s 第%d页" % (r["doc_no"], r["page"]) for _, r in picked)))
-        print("    理由：%s" % why)
+              % (len(r["sources"]),
+                 "、".join("%s 第%d页" % (s["doc_no"], s["page"]) for s in r["sources"])))
+        print("    理由：%s" % r["rerank_reason"])
 
-        answer, used = generate(client, q, picked)
-        total_token += used
         print("\n  ── 答案 " + "─" * 66)
-        for ln in answer.split("\n"):
+        for ln in r["answer"].split("\n"):
             print("  " + ln)
 
-        verdict, cited, real = check_citation(answer, picked)
+        c = r["citation"]
         print("\n  ── 出处核查 " + "─" * 62)
-        print("  模型写的出处：%s" % ("、".join(sorted(cited)) if cited else "（没写）"))
-        print("  材料里真有的：%s" % "、".join(sorted(real)))
-        print("  核查结论：%s" % verdict)
+        print("  模型写的出处：%s" % ("、".join(c["cited"]) if c["cited"] else "（没写）"))
+        print("  材料里真有的：%s" % "、".join(c["real"]))
+        print("  核查结论：%s" % c["verdict"])
         print()
 
     if len(queries) > 1:
