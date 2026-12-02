@@ -78,7 +78,10 @@ def rerank(client, query, cands, verbose=True):
     """让模型从候选里挑出真正含答案的块。返回 (编号列表, 理由, token)"""
     parts = []
     for i, (score, r) in enumerate(cands, 1):
-        txt = r["text"].replace("\n", " ")[:300]
+        # 不能截断。切块上限就是 500 字，这里给全文。
+        # 之前写 [:300]，把块尾的答案截掉了，模型只能判「没有」——
+        # 表现像模型不行，实际是输入不全。评测抓出来的就是这个 bug。
+        txt = r["text"].replace("\n", " ")
         parts.append("%d. 【%s 第%d页】%s" % (i, r["doc_no"], r["page"], txt))
 
     prompt = (
